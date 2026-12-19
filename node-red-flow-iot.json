@@ -1,0 +1,140 @@
+[
+  {
+    "id": "tab_iot_sensor",
+    "type": "tab",
+    "label": "IoT Sensor Cahaya & Jarak",
+    "disabled": false,
+    "info": "Data dari simulasi Wokwi ESP32 lewat broker publik HiveMQ."
+  },
+  {
+    "id": "broker_hivemq",
+    "type": "mqtt-broker",
+    "name": "HiveMQ publik",
+    "broker": "broker.hivemq.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "mqtt_cahaya",
+    "type": "mqtt in",
+    "z": "tab_iot_sensor",
+    "name": "MQTT Sensor Cahaya",
+    "topic": "praktikum/iot-cahaya",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker_hivemq",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 80,
+    "wires": [
+      [
+        "json_cahaya"
+      ]
+    ]
+  },
+  {
+    "id": "json_cahaya",
+    "type": "json",
+    "z": "tab_iot_sensor",
+    "name": "JSON Cahaya",
+    "property": "payload",
+    "action": "",
+    "pretty": false,
+    "x": 370,
+    "y": 80,
+    "wires": [
+      [
+        "debug_cahaya"
+      ]
+    ]
+  },
+  {
+    "id": "debug_cahaya",
+    "type": "debug",
+    "z": "tab_iot_sensor",
+    "name": "Data Cahaya",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 570,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "mqtt_jarak",
+    "type": "mqtt in",
+    "z": "tab_iot_sensor",
+    "name": "MQTT Sensor Jarak",
+    "topic": "praktikum/iot-jarak",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker_hivemq",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 160,
+    "wires": [
+      [
+        "json_jarak"
+      ]
+    ]
+  },
+  {
+    "id": "json_jarak",
+    "type": "json",
+    "z": "tab_iot_sensor",
+    "name": "JSON Jarak",
+    "property": "payload",
+    "action": "",
+    "pretty": false,
+    "x": 370,
+    "y": 160,
+    "wires": [
+      [
+        "debug_jarak"
+      ]
+    ]
+  },
+  {
+    "id": "debug_jarak",
+    "type": "debug",
+    "z": "tab_iot_sensor",
+    "name": "Data Jarak",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 570,
+    "y": 160,
+    "wires": []
+  }
+]
